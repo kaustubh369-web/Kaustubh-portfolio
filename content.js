@@ -1,0 +1,82 @@
+// Edit this file in a text editor. Keep the commas and quotation marks.
+// Duplicate a project, a skill group or an achievement to add another one.
+const portfolio = {
+  name: "Kaustubh Kushagra",
+  photo: "", // Example: "me.jpg" after you put the photo beside index.html.
+  city: "Bhubaneswar, Odisha",
+  degree: "B.Tech CSE",
+  years: "2025–29",
+  college: "ITER",
+  fullCollege: "Institute of Technical Education and Research, Siksha ‘O’ Anusandhan University",
+  intro: "I build AI-powered websites and tools for small businesses. I’m learning full-stack development and love working with teams on real problems.",
+  services: [
+    { title: "AI-powered websites", icon: "Globe", description: "I build responsive sites that help visitors find a service, ask questions and send you an enquiry. I can add an AI assistant that answers from your own business information." },
+    { title: "Custom AI solutions", icon: "Workflow", description: "I build tools for repetitive tasks like sorting customer requests, summarising documents or drafting replies for you to review. We’ll start with one task that takes up too much of your day." },
+  ],
+
+  email: "engineerminds369@gmail.com",
+  phone: "+91 7004418211",
+  socials: {
+    github: "https://github.com/kaustubh369-web",
+    linkedin: "https://www.linkedin.com/in/kaustubh-kush",
+    instagram: "https://www.instagram.com/kaustastic/",
+    x: "https://x.com/Kaustubh_kuro",
+  },
+  // Hosted site checks this PDF when you open the résumé section.
+  // Set to "" to use only the bundled resume.pdf.
+  resumeURL: "https://raw.githubusercontent.com/kaustubh369-web/Kaustubh-portfolio/main/resume.pdf",
+
+  skills: [
+    {title: "Languages", icon: "CodeXml", items: ["Java", "Python", "JavaScript", "TypeScript", "SQL"]},
+    {title: "Frontend", icon: "PanelsTopLeft", items: ["HTML", "CSS", "Tailwind CSS", "React.js"]},
+    {title: "Backend & APIs", icon: "Server", items: ["Node.js", "Express.js", "FastAPI", "JWT", "REST APIs"]},
+    {title: "Databases & tools", icon: "Database", items: ["MongoDB", "PostgreSQL", "Supabase", "Firebase", "Docker", "GitHub Actions"]},
+    {title: "Core computer science", icon: "BrainCircuit", items: ["Data structures & algorithms in Java", "Object-oriented programming", "DBMS"]},
+    {title: "Teamwork & thinking", icon: "Users", items: ["Problem solving", "Analytical thinking", "Teamwork", "Leadership", "Time management"]},
+  ],
+
+  projects: [
+    {
+      title: "LifeLine AIOps",
+      status: "Prototype",
+      artwork: "pulse", // "pulse", "space" or a path to an image
+      summary: "Students report a hostel issue. Wardens see the risk level, a suggested response and a record of each decision.",
+      detail: "Team Cognora built LifeLine for SOA Ideathon Season 3. A rule-based engine scores each report in the browser and simulates a response. Staff can review the steps before approving or rejecting them. Supabase handles sign-in, file storage and the report history.",
+      tools: ["JavaScript", "Supabase", "PostgreSQL"],
+      repo: "https://github.com/kaustubh369-web/LifeLine-AIops",
+      demo: "",
+    },
+    {
+      title: "Personal portfolio",
+      status: "Live",
+      artwork: "space",
+      summary: "A space-themed redesign of my portfolio with a synced résumé, a meteor cursor and a new engineering fact on every roll.",
+      detail: "My first portfolio put my work and contact details in one place. For the redesign, I wanted to add projects without editing the page layout. A single data file now drives the sections, and both résumé buttons share one PDF source.",
+      tools: ["HTML", "CSS", "JavaScript"],
+      repo: "https://github.com/kaustubh369-web/Kaustubh-portfolio",
+      repoLabel: "View on GitHub",
+      demo: "",
+    },
+  ],
+
+  achievements: [
+    {title: "Claude Code in Action", type: "Certificate", description: "Anthropic", icon: "Award", link: "https://verify.skilljar.com/c/gznsxk5b4z9u", label: "Verify certificate"},
+    {title: "SOA Ideathon · Season 3", type: "Team project", description: "Built the LifeLine campus operations prototype with Team Cognora.", icon: "Trophy", link: "https://github.com/kaustubh369-web/LifeLine-AIops", label: "View project"},
+  ],
+
+  // Each pair is a question and its answer.
+  facts: [
+    ["Who created Python?", "Guido van Rossum created Python and shared its first public release in February 1991."],
+    ["What is React?", "React is a JavaScript library for building interfaces from reusable pieces called components."],
+    ["What is Node.js?", "Node.js runs JavaScript outside a web browser. You can use it to build a web server or a command-line tool."],
+    ["What is HTML?", "HyperText Markup Language gives a web page its structure, from headings and paragraphs to links and forms."],
+    ["What does CSS do?", "Cascading Style Sheets tell a browser how to lay out and style a page, including how it adapts to smaller screens."],
+    ["Why use a database index?", "An index helps a database find matching rows without reading the whole table, much like the index at the back of a book."],
+    ["What is an API?", "An application programming interface defines how programs can request data or actions from each other."],
+    ["How does a stack work?", "The last item you put on a stack is the first one you take off. An editor’s undo history is a familiar example."],
+    ["What is TypeScript?", "TypeScript adds type checking to JavaScript so you can catch mistakes such as passing text where a number is expected."],
+    ["What is Git?", "Git records changes to files. Developers can work on separate branches and merge their changes later."],
+    ["What makes a queue different?", "A basic queue processes items in the order they arrive. The first item in is the first item out."],
+    ["What is a primary key?", "A primary key is a column or group of columns that uniquely identifies each row in a database table."],
+  ],
+};
