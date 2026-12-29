@@ -5,7 +5,8 @@ const data = portfolio;
 const icon = name => '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' + (icons[name] || icons.Orbit) + '</svg>';
 const outside = ' target="_blank" rel="noopener noreferrer"';
 const tags = items => '<div class="tags">'+items.map(item=>'<span>'+item+'</span>').join('')+'</div>';
-const links = project => '<div class="actions">' + (project.repo?'<a class="btn" href="'+project.repo+'"'+outside+'>'+icon('FolderGit2')+(project.repoLabel||'View on GitHub')+'</a>':'')+(project.demo?'<a class="btn primary" href="'+project.demo+'"'+outside+'>Live demo</a>':'')+'</div>';
+const websiteLink = p => p.demo ? '<a class="btn" href="'+p.demo+'"'+outside+' aria-label="Visit website for '+p.title+'">'+icon('ExternalLink')+'Visit website</a>' : '';
+const links = project => '<div class="actions">' + (project.repo?'<a class="btn" href="'+project.repo+'"'+outside+'>'+icon('FolderGit2')+(project.repoLabel||'View on GitHub')+'</a>':'') + websiteLink(project) + '</div>';
 all('[data-icon]').forEach(i=>i.outerHTML=icon(i.dataset.icon));
 all('[data-name]').forEach(el=>el.textContent=data.name);
 all('[data-city]').forEach(el=>el.textContent=data.city);
@@ -35,7 +36,7 @@ function art(p){
   if(p.artwork==='pulse')return '<div class="art pulse"><svg viewBox="0 0 500 150" aria-hidden="true"><path d="M0 83H126L143 69L158 83H198L215 106L240 16L261 135L286 64L297 83H346L358 70L370 83H500"/></svg></div>';
   return p.artwork?'<img class="art" src="'+p.artwork+'" alt="">':'';
 }
-$('.projectGrid').innerHTML=data.projects.map((p,i)=>'<article>'+art(p)+'<div class="projectInfo"><span class="meta">'+p.status+'</span><h3>'+p.title+'</h3><p>'+p.summary+'</p>'+tags(p.tools)+'<button class="textBtn" data-project="'+i+'">'+icon('BookOpen')+'Project details</button></div></article>').join('');
+$('.projectGrid').innerHTML=data.projects.map((p,i)=>'<article>'+art(p)+'<div class="projectInfo"><span class="meta">'+p.status+'</span><h3>'+p.title+'</h3><p>'+p.summary+'</p>'+tags(p.tools)+'<div class="actions projectActions"><button class="textBtn" data-project="'+i+'">'+icon('BookOpen')+'Project details</button>'+websiteLink(p)+'</div></div></article>').join('');
 const dialog=$('dialog');
 all('[data-project]').forEach(button=>button.onclick=()=>{
   const p=data.projects[button.dataset.project];
@@ -106,41 +107,64 @@ async function refreshResume(){
 }
 new IntersectionObserver(entries=>{if(entries[0].isIntersecting)refreshResume()},{rootMargin:'500px'}).observe($('#resume'));
 
-// The visitor email is used as Reply-To. On failure preserve the draft.
+// Web3Forms uses the visitor's email as Reply-To. Keep drafts on failure.
 const form=$('#message'), note=$('.note'), draft=$('#draft'), submit=$('form button');
-const offline=location.protocol==='file:';
-if(offline){
-  $('form button span').textContent='Open email draft';
-  note.textContent='This local copy opens your email app. Send the message there.';
-}
-form.oninput=()=>{draft.hidden=true;$('textarea').setCustomValidity('')};
+const message=form.elements.message;
+const initialNote=note.textContent;
+let edited=false;
+form.oninput=()=>{
+  edited=true;
+  draft.hidden=true;
+  draft.removeAttribute('href');
+  message.setCustomValidity('');
+  if(!submit.disabled)note.textContent=initialNote;
+};
 form.onsubmit=async e=>{
   e.preventDefault();
-  const payload=Object.fromEntries(new FormData(form));
-  if(payload._honey || submit.disabled)return;
-  if(!payload.message.trim()){
-    $('textarea').setCustomValidity('Please enter a message.');
-    $('textarea').reportValidity();return;
+  if(submit.disabled)return;
+  const payload=new FormData(form);
+  if(payload.get('botcheck'))return;
+  const body=payload.get('message').trim();
+  if(!body){
+    message.setCustomValidity('Please enter a message.');
+    message.reportValidity();
+    return;
   }
-  payload._subject='Portfolio • '+payload.topic+' — '+payload.name;
-  payload._replyto=payload.email;
-  payload._url=location.origin+location.pathname;
-  draft.href='mailto:'+data.email+'?subject='+encodeURIComponent(payload._subject)+'&body='+encodeURIComponent(payload.message+'\n\n'+payload.name+'\n'+payload.email);
-  if(offline){draft.hidden=false;draft.click();return}
-  submit.disabled=true;note.textContent='Sending…';draft.hidden=true;
+  const name=payload.get('name').trim();
+  const subject='Portfolio • '+payload.get('topic')+' — '+name;
+  payload.set('name',name);
+  payload.set('message',body);
+  payload.set('subject',subject);
+  edited=false;
+  submit.disabled=true;
+  draft.hidden=true;
+  note.textContent='Sending…';
+  const controller=new AbortController();
+  const timer=setTimeout(()=>controller.abort(),20000);
   try{
-    const res=await fetch('https://formsubmit.co/ajax/'+data.email,{
-      method:'POST',headers:{Accept:'application/json','Content-Type':'application/json'},
-      body:JSON.stringify(payload),signal:AbortSignal.timeout(18000)
+    const res=await fetch(form.action,{
+      method:'POST',headers:{Accept:'application/json'},
+      body:payload,signal:controller.signal
     });
     const result=await res.json();
-    if(!res.ok||String(result.success)!=='true'||/activat|confirm your/i.test(result.message||''))throw Error();
-    note.textContent='Thanks! Your message was submitted. I’ll reply by email.';
-    form.reset();topic.onchange();
+    if(!res.ok||result.success!==true)throw Error();
+    if(!edited){
+      form.reset();
+      topic.onchange();
+      draft.removeAttribute('href');
+    }
+    note.textContent=edited?'Message sent. Your new edits haven’t been sent.':'Thanks! Your message was sent. I’ll reply by email.';
   }catch{
-    note.textContent='Delivery couldn’t be confirmed. Your message is still here.';
-    draft.hidden=false;
-  }finally{submit.disabled=false}
+    note.textContent='Delivery couldn’t be confirmed. Please try again or send your message by email.';
+    if(!edited){
+      const text=body+'\n\n'+name+'\n'+payload.get('email');
+      draft.href='mailto:'+data.email+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(text);
+      draft.hidden=false;
+    }
+  }finally{
+    clearTimeout(timer);
+    submit.disabled=false;
+  }
 };
 
 // Real six-face CSS die. Rotate from the previous orientation on each roll.

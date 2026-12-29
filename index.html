@@ -9,10 +9,10 @@
 <link rel="icon" href="mark.svg">
 <link rel="preload" as="image" href="eclipse.webp">
 <link rel="preload" as="font" crossorigin href="space-grotesk.woff2">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=projects2">
 <script defer src="content.js"></script>
 <script defer src="icons.js"></script>
-<script defer src="app.js"></script>
+<script defer src="app.js?v=contact-projects2"></script>
 </head>
 <body>
 <noscript>Please enable JavaScript to explore this portfolio. <a href="resume.pdf">Open résumé</a></noscript>
@@ -105,14 +105,16 @@
       <p>Working on a project or looking for a teammate? Tell me what you have in mind.</p>
       <div class="direct"><a id="email"></a><a id="phone"></a><div class="city"><i data-icon="MapPin"></i><span data-city></span></div></div>
       <div class="socials"></div></div>
-      <form id="message">
+      <form id="message" method="post" action="https://api.web3forms.com/submit">
+        <input type="hidden" name="access_key" value="976d39c7-c1e3-42fe-8afb-c759d0aa8965">
+        <input type="hidden" name="subject" value="Portfolio enquiry">
         <label>Your name<input name="name" required autocomplete="name" placeholder="Full name" maxlength="100" pattern=".*\S.*"></label>
         <label>Email address<input name="email" type="email" autocomplete="email" required placeholder="you@example.com" maxlength="254"></label>
         <label>What’s this about?<select name="topic"><option>General enquiry</option><option>Collaboration</option></select></label>
         <label>Message<textarea name="message" rows="4" required maxlength="2500" placeholder="What would you like to discuss?"></textarea></label>
-        <input type="text" name="_honey" tabindex="-1" autocomplete="off" hidden aria-hidden="true">
+        <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" hidden aria-hidden="true">
         <button class="btn primary" type="submit"><i data-icon="Send"></i><span>Send message</span></button>
-        <div class="note" role="status">This form uses FormSubmit. I’ll reply by email.</div>
+        <div class="note" role="status">Web3Forms forwards your message to me. I’ll reply by email.</div>
         <a id="draft" hidden>Open in your email app</a>
       </form>
     </div>
