@@ -49,7 +49,7 @@ const portfolio = {
       ],
       "repo": "https://github.com/kaustubh369-web/Kaustubh-portfolio",
       "repoLabel": "View on GitHub",
-      "demo": ""
+      "demo": "https://kaustubh369-web.github.io/Kaustubh-portfolio/"
     },
     {
       "title": "DevStride",
