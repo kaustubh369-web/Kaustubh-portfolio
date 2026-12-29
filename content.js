@@ -37,26 +37,47 @@ const portfolio = {
 
   projects: [
     {
-      title: "LifeLine AIOps",
-      status: "Prototype",
-      artwork: "pulse", // "pulse", "space" or a path to an image
-      summary: "Students report a hostel issue. Wardens see the risk level, a suggested response and a record of each decision.",
-      detail: "Team Cognora built LifeLine for SOA Ideathon Season 3. A rule-based engine scores each report in the browser and simulates a response. Staff can review the steps before approving or rejecting them. Supabase handles sign-in, file storage and the report history.",
-      tools: ["JavaScript", "Supabase", "PostgreSQL"],
-      repo: "https://github.com/kaustubh369-web/LifeLine-AIops",
-      demo: "",
+      "title": "Personal portfolio",
+      "status": "Live",
+      "artwork": "space",
+      "summary": "A space-themed redesign of my portfolio with a synced résumé, a meteor cursor and a new engineering fact on every roll.",
+      "detail": "My first portfolio put my work and contact details in one place. For the redesign, I wanted to add projects without editing the page layout. A single data file now drives the sections, and both résumé buttons share one PDF source.",
+      "tools": [
+        "HTML",
+        "CSS",
+        "JavaScript"
+      ],
+      "repo": "https://github.com/kaustubh369-web/Kaustubh-portfolio",
+      "repoLabel": "View on GitHub",
+      "demo": ""
     },
     {
-      title: "Personal portfolio",
-      status: "Live",
-      artwork: "space",
-      summary: "A space-themed redesign of my portfolio with a synced résumé, a meteor cursor and a new engineering fact on every roll.",
-      detail: "My first portfolio put my work and contact details in one place. For the redesign, I wanted to add projects without editing the page layout. A single data file now drives the sections, and both résumé buttons share one PDF source.",
-      tools: ["HTML", "CSS", "JavaScript"],
-      repo: "https://github.com/kaustubh369-web/Kaustubh-portfolio",
-      repoLabel: "View on GitHub",
-      demo: "",
-    },
+      "title": "DevStride",
+      "status": "In progress",
+      "artwork": "pulse",
+      "summary": "A smart productive model that provide users space to plan the task and track it.",
+      "detail": "DevStride is a full-stack productivity platform that helps users create personalized study schedules, manage projects, track daily goals, and visualize weekly progress. It features customizable timetables, interactive analytics, smart reminders, checklists, quick notes, and a built-in focus timer.",
+      "tools": [
+        "React",
+        "TypeScript",
+        "Tailwind CSS",
+        "Vite",
+        "Python",
+        "FastAPI",
+        "SQLAlchemy",
+        "PostgreSQL",
+        "Neon",
+        "Alembic",
+        "Docker",
+        "GitHub Actions",
+        "Render",
+        "Pytest",
+        "Vitest",
+        "Playwright"
+      ],
+      "repo": "https://github.com/kaustubh369-web/DevStride",
+      "demo": "https://devstride-yh2k.onrender.com/"
+    }
   ],
 
   achievements: [
