@@ -108,7 +108,7 @@ const portfolio = {
     {
       "title": "DevStride",
       "status": "In progress",
-      "artwork": "pulse",
+      "artwork": "portfolio-art-52af1d58ec988164e5e71508.png",
       "summary": "A smart productive model that provide users space to plan the task and track it.",
       "detail": "DevStride is a full-stack productivity platform that helps users create personalized study schedules, manage projects, track daily goals, and visualize weekly progress. It features customizable timetables, interactive analytics, smart reminders, checklists, quick notes, and a built-in focus timer.",
       "tools": [
