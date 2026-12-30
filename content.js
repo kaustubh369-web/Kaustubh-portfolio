@@ -70,13 +70,13 @@ const portfolio = {
         "Alembic",
         "Docker",
         "GitHub Actions",
-        "Render",
+        "Hostless",
         "Pytest",
         "Vitest",
         "Playwright"
       ],
       "repo": "https://github.com/kaustubh369-web/DevStride",
-      "demo": "https://devstride-yh2k.onrender.com/"
+      "demo": "https://devstride.hostless.app/"
     }
   ],
 
