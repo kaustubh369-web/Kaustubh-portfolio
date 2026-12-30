@@ -27,12 +27,66 @@ const portfolio = {
   resumeURL: "https://raw.githubusercontent.com/kaustubh369-web/Kaustubh-portfolio/main/resume.pdf",
 
   skills: [
-    {title: "Languages", icon: "CodeXml", items: ["Java", "Python", "JavaScript", "TypeScript", "SQL"]},
-    {title: "Frontend", icon: "PanelsTopLeft", items: ["HTML", "CSS", "Tailwind CSS", "React.js"]},
-    {title: "Backend & APIs", icon: "Server", items: ["Node.js", "Express.js", "FastAPI", "JWT", "REST APIs"]},
-    {title: "Databases & tools", icon: "Database", items: ["MongoDB", "PostgreSQL", "Supabase", "Firebase", "Docker", "GitHub Actions"]},
-    {title: "Core computer science", icon: "BrainCircuit", items: ["Data structures & algorithms in Java", "Object-oriented programming", "DBMS"]},
-    {title: "Teamwork & thinking", icon: "Users", items: ["Problem solving", "Analytical thinking", "Teamwork", "Leadership", "Time management"]},
+    {
+      "title": "Languages",
+      "icon": "CodeXml",
+      "items": [
+        "Java",
+        "Python",
+        "JavaScript",
+        "SQL"
+      ]
+    },
+    {
+      "title": "Frontend",
+      "icon": "PanelsTopLeft",
+      "items": [
+        "React.js"
+      ]
+    },
+    {
+      "title": "Backend & APIs",
+      "icon": "Server",
+      "items": [
+        "Node.js",
+        "Express.js",
+        "FastAPI",
+        "JWT",
+        "REST APIs"
+      ]
+    },
+    {
+      "title": "Databases & tools",
+      "icon": "Database",
+      "items": [
+        "MongoDB",
+        "PostgreSQL",
+        "Supabase",
+        "Firebase",
+        "Docker",
+        "GitHub Actions"
+      ]
+    },
+    {
+      "title": "Core computer science",
+      "icon": "BrainCircuit",
+      "items": [
+        "Data structures & algorithms in Java",
+        "Object-oriented programming",
+        "DBMS"
+      ]
+    },
+    {
+      "title": "Teamwork & thinking",
+      "icon": "Users",
+      "items": [
+        "Problem solving",
+        "Analytical thinking",
+        "Teamwork",
+        "Leadership",
+        "Time management"
+      ]
+    }
   ],
 
   projects: [
