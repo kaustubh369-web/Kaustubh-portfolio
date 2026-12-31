@@ -131,6 +131,26 @@ const portfolio = {
       ],
       "repo": "https://github.com/kaustubh369-web/DevStride",
       "demo": "https://devstride.hostless.app/"
+    },
+    {
+      "title": "AttendIT",
+      "status": "Live",
+      "artwork": "portfolio-art-224a5068056d0bab67405d74.png",
+      "summary": "A smart attendance tracker that helps students manage their class schedules, monitor attendance percentages, and stay on track with their academic goals.",
+      "detail": "AttendIT is a student-focused web application designed to simplify attendance management. It allows users to create personalized timetables, manage subjects, and mark classes as Present, Absent, or Suspended with interactive sound feedback.\n\nThe application automatically calculates attendance percentages, helping students understand their attendance status and make informed decisions about upcoming classes. With a clean, responsive interface and intuitive interactions, AttendIT makes everyday attendance tracking effortless and engaging.",
+      "tools": [
+        "React",
+        "JavaScript",
+        "CSS",
+        "Tessaract.js",
+        "Cloudfare",
+        "Supabase",
+        "PostgreSQL",
+        "Vite",
+        "GitHub Action"
+      ],
+      "repo": "https://github.com/kaustubh369-web/AttendIT",
+      "demo": "https://attendit.pages.dev/"
     }
   ],
 
