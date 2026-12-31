@@ -135,7 +135,7 @@ const portfolio = {
     {
       "title": "AttendIT",
       "status": "Live",
-      "artwork": "portfolio-art-224a5068056d0bab67405d74.png",
+      "artwork": "portfolio-art-42fdd015cc9b5162627c3de4.png",
       "summary": "A smart attendance tracker that helps students manage their class schedules, monitor attendance percentages, and stay on track with their academic goals.",
       "detail": "AttendIT is a student-focused web application designed to simplify attendance management. It allows users to create personalized timetables, manage subjects, and mark classes as Present, Absent, or Suspended with interactive sound feedback.\n\nThe application automatically calculates attendance percentages, helping students understand their attendance status and make informed decisions about upcoming classes. With a clean, responsive interface and intuitive interactions, AttendIT makes everyday attendance tracking effortless and engaging.",
       "tools": [
@@ -151,6 +151,28 @@ const portfolio = {
       ],
       "repo": "https://github.com/kaustubh369-web/AttendIT",
       "demo": "https://attendit.pages.dev/"
+    },
+    {
+      "title": "DevMadeFun",
+      "status": "Live",
+      "artwork": "portfolio-art-e46d31dab68ea6bf5ddb02ca.png",
+      "summary": "DevMadeFun is an interactive 3D home for my web apps and freelance work. As you scroll, the logo's face comes apart, and each piece opens a category of apps.",
+      "detail": "Goal: Give my apps one memorable home, and show clients what I can build.\n\nKey features\n\n3D scenes that respond to scrolling and zoom into each category\nInstant search across all apps\nJoining with only a username and email\nA Hire me page with services, live examples and contact links\nA private dashboard to edit text, icons, projects and videos with a live preview, and go back to earlier versions\nCookie-free visitor counting\n\nChallenges solved\n\nMade scrolling lighter by simplifying the 3D shapes and lowering their sharpness on slower devices\nCompressed ad videos from over 20 MB to about 2 MB",
+      "tools": [
+        "React",
+        "TypeScript",
+        "CSS",
+        "Three.js",
+        "Vite",
+        "Cloudfare Page function",
+        "Cloudfare D1 SQL",
+        "Workers KV",
+        "GitHub Actions",
+        "Vitest",
+        "Cloudfare pages"
+      ],
+      "repo": "https://github.com/kaustubh369-web/DevMadeFun",
+      "demo": "https://devmadefun.pages.dev/"
     }
   ],
 
