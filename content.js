@@ -178,7 +178,6 @@ const portfolio = {
 
   achievements: [
     {title: "Claude Code in Action", type: "Certificate", description: "Anthropic", icon: "Award", link: "https://verify.skilljar.com/c/gznsxk5b4z9u", label: "Verify certificate"},
-    {title: "SOA Ideathon · Season 3", type: "Team project", description: "Built the LifeLine campus operations prototype with Team Cognora.", icon: "Trophy", link: "https://github.com/kaustubh369-web/LifeLine-AIops", label: "View project"},
   ],
 
   // Each pair is a question and its answer.
